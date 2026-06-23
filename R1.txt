@@ -1,0 +1,140 @@
+Building configuration...
+
+Current configuration : 2005 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname R1
+!
+!
+!
+enable secret 5 $1$mERr$qnVcFVUraySLnKS3XOpTd.
+!
+!
+!
+ip dhcp pool vlan10
+ network 192.168.100.96 255.255.255.224
+ default-router 192.168.100.97
+ dns-server 8.8.8.8
+ip dhcp pool vlan20
+ network 192.168.100.128 255.255.255.224
+ default-router 192.168.100.129
+ dns-server 8.8.8.8
+!
+!
+aaa new-model
+!
+aaa authentication login SSH local-case 
+aaa authentication login SSH-LOGIN local-case 
+aaa authentication login default local-case enable 
+!
+!
+!
+!
+!
+!
+!
+no ip cef
+no ipv6 cef
+!
+!
+!
+username admin secret 5 $1$mERr$qnVcFVUraySLnKS3XOpTd.
+!
+!
+license udi pid CISCO2901/K9 sn FTX1524034K-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip ssh version 2
+ip domain-name sasalab.com
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.100.97 255.255.255.224
+!
+interface GigabitEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.100.129 255.255.255.224
+!
+interface GigabitEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Serial0/3/0
+ ip address 192.168.100.218 255.255.255.252
+ clock rate 2000000
+!
+interface Serial0/3/1
+ ip address 192.168.100.213 255.255.255.252
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 123
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ passive-interface GigabitEthernet0/0
+ network 192.168.100.128 0.0.0.31 area 0
+ network 192.168.100.212 0.0.0.3 area 0
+ network 192.168.100.216 0.0.0.3 area 0
+ network 192.168.100.96 0.0.0.31 area 0
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+line con 0
+ exec-timeout 5 0
+ password 7 0820484300175445415F59
+ logging synchronous
+ login authentication SSH-LOGIN
+!
+line aux 0
+!
+line vty 0 4
+ exec-timeout 5 0
+ logging synchronous
+ login authentication SSH-LOGIN
+ transport input ssh
+!
+!
+!
+end
+
+
+R1#
